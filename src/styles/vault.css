@@ -1,0 +1,344 @@
+/* ================= Act IV: the vault ================= */
+.vault .stage {
+  --tint: rgb(219 230 251);
+  background: #070a14;
+}
+
+.hall {
+  position: absolute;
+  inset: 0;
+}
+
+.hall img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.hall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(6 8 16 / 0.55), transparent 30%, transparent 68%, rgb(6 8 16 / 0.86));
+}
+
+.vault-head {
+  position: absolute;
+  top: 8svh;
+  left: 0;
+  right: 0;
+  text-align: center;
+  text-shadow: 0 2px 16px #000;
+}
+
+.vault-head h2 {
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+}
+
+.vault-head p {
+  font-style: italic;
+  color: var(--mist);
+}
+
+.plinth {
+  --w: min(44vw, 640px);
+  position: absolute;
+  top: 22svh;
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  height: 54svh;
+  touch-action: pan-y;
+}
+
+.relic-float {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.relic-img {
+  max-width: none;
+  animation: bob 6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.aura {
+  position: absolute;
+  inset: -6% 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tint) 46%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+.enchanted .aura {
+  opacity: 0.55;
+}
+
+.relic-card {
+  position: absolute;
+  left: var(--gutter);
+  top: 27svh;
+  width: min(23rem, 23vw);
+  text-shadow: 0 2px 12px #000;
+}
+
+.relic-card h3 {
+  font-size: clamp(2rem, 2.8vw, 3.2rem);
+}
+
+.relic-card .epithet {
+  font-style: italic;
+  color: var(--gilt-hi);
+  margin-bottom: 0.9rem;
+}
+
+.relic-card dl {
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgb(201 163 91 / 0.45);
+  font-size: 0.95rem;
+}
+
+.vault-side {
+  position: absolute;
+  right: var(--gutter);
+  top: 23svh;
+  width: min(17rem, 21vw);
+  text-shadow: 0 2px 12px #000;
+}
+
+.enchants {
+  border: 0;
+}
+
+.enchants legend {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.enchants label {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.6rem;
+  border-bottom: 1px solid rgb(219 230 251 / 0.14);
+  cursor: pointer;
+}
+
+.enchants input {
+  appearance: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: 0.2rem;
+  border: 1px solid var(--c);
+  rotate: 45deg;
+  cursor: pointer;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.enchants input:checked {
+  background: var(--c);
+  box-shadow: 0 0 12px 2px var(--c);
+}
+
+.enchants label:has(:checked) span {
+  color: var(--c);
+  font-weight: 600;
+}
+
+.enchants em {
+  font-size: 0.82rem;
+  color: var(--mist);
+  font-variant-numeric: tabular-nums;
+}
+
+.effect {
+  min-height: 3.2em;
+  margin: 0.8rem 0;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.vault-side .btn {
+  width: 100%;
+  text-shadow: none;
+  padding-inline: 0.8rem;
+}
+
+.rack {
+  position: absolute;
+  left: 50%;
+  bottom: 2.6svh;
+  translate: -50% 0;
+  display: flex;
+  gap: clamp(0.25rem, 0.8vw, 0.7rem);
+  max-width: calc(100vw - 1rem);
+}
+
+.rack button {
+  position: relative;
+  flex: 0 1 6.5rem;
+  width: clamp(3.25rem, 7.5vw, 6.5rem);
+  aspect-ratio: 1;
+  padding: 0.35rem;
+  background: radial-gradient(closest-side, rgb(150 168 235 / 0.34), rgb(9 11 24 / 0.74));
+  border-bottom: 2px solid rgb(219 230 251 / 0.18);
+  transition: border-color 0.25s, translate 0.25s;
+}
+
+.rack img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.82;
+  transition: opacity 0.25s, scale 0.25s;
+}
+
+.rack button:hover img {
+  opacity: 1;
+  scale: 1.1;
+}
+
+.rack button[aria-selected="true"] {
+  border-color: var(--gilt-hi);
+  translate: 0 -6px;
+}
+
+.rack button[aria-selected="true"] img {
+  opacity: 1;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .vault-head {
+    top: 7.5svh;
+  }
+
+  .vault-head p {
+    display: none;
+  }
+
+  .plinth {
+    --w: 82vw;
+    top: 14svh;
+    height: 30svh;
+  }
+
+  .relic-card {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: 45svh;
+    width: auto;
+    text-align: center;
+  }
+
+  .relic-card h3 {
+    font-size: 2rem;
+  }
+
+  .relic-card .epithet {
+    margin-bottom: 0.2rem;
+  }
+
+  .relic-card .lore {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .relic-card dl {
+    display: none;
+  }
+
+  .vault-side {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: auto;
+    bottom: calc(2svh + 4.4rem);
+    width: auto;
+  }
+
+  .enchants {
+    display: flex;
+    justify-content: center;
+    gap: 0.2rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .enchants legend,
+  .enchants em,
+  .effect {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    min-height: 0;
+  }
+
+  .enchants label {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0 0.4rem;
+    min-height: 2.75rem;
+    font-size: 0.78rem;
+    border: 1px solid rgb(219 230 251 / 0.16);
+    background: rgb(9 11 24 / 0.6);
+  }
+
+  .enchants input {
+    width: 0.55rem;
+    height: 0.55rem;
+    margin: 0;
+  }
+
+  .rack {
+    bottom: 1.2svh;
+    width: calc(100vw - 1rem);
+    justify-content: center;
+  }
+}
+
+/* short landscape screens */
+@media (min-aspect-ratio: 4/3) and (max-height: 700px) {
+  .vault-head p {
+    display: none;
+  }
+
+  .vault-head {
+    top: 6svh;
+  }
+
+  .plinth {
+    top: 18svh;
+    height: 58svh;
+  }
+
+  .relic-card,
+  .vault-side {
+    top: 19svh;
+  }
+
+  .enchants label {
+    min-height: 2rem;
+  }
+
+  .effect {
+    margin: 0.4rem 0;
+    min-height: 0;
+  }
+
+  .relic-card dl {
+    display: none;
+  }
+}

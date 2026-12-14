@@ -1,0 +1,67 @@
+/* Still mode (and no JavaScript): the same story as composed, static panels.
+   Nothing travels, pins, scrubs or autoplays. */
+html:not(.motion) .fg,
+html:not(.motion) .petals,
+html:not(.motion) .hint,
+html:not(.motion) .hint-2,
+html:not(.motion) .insert,
+html:not(.motion) .halves,
+html:not(.motion) .cut-wrap,
+html:not(.motion) .bar,
+html:not(.motion) .flash,
+html:not(.motion) .shade,
+html:not(.motion) .rain,
+html:not(.motion) .rift-edges,
+html:not(.motion) .storm-flash,
+html:not(.motion) .gate {
+  display: none !important;
+}
+
+html:not(.motion) *,
+html:not(.motion) *::before,
+html:not(.motion) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html:not(.motion) .draw .stage {
+  height: auto;
+  min-height: 0;
+}
+
+html:not(.motion) .draw-world {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  cursor: auto;
+}
+
+/* the painted draw becomes an interlude between hero and blade */
+html:not(.motion) .ink {
+  position: relative;
+  visibility: visible;
+  aspect-ratio: 16 / 9;
+  max-height: 100svh;
+  width: 100%;
+}
+
+html:not(.motion) .ink-frame {
+  --w: 100%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+html:not(.motion) .ink-frame img {
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+
+html:not(.motion) .sweep i {
+  display: none;
+}
+
+/* without script there are no particles to build the vault's relic from */
+html:not(.motion):not(.still) .plinth {
+  background: url("/art/katana.webp") center / contain no-repeat;
+}

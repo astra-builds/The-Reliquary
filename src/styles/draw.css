@@ -1,0 +1,481 @@
+/* ================= Act I: the draw ================= */
+.draw-world,
+.insert,
+.ink,
+.halves,
+.draw .flash,
+.shade,
+.sky-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+/* moonlight bloom, centred on the painted moon */
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 36.5%;
+  width: 58svh;
+  height: 58svh;
+  margin: -29svh 0 0 -29svh;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(214 224 255 / 0.5) 22%, rgb(170 186 250 / 0.24) 38%, rgb(130 140 220 / 0.08) 66%, transparent);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.draw-world {
+  z-index: 1;
+  overflow: hidden;
+  background: var(--abyss);
+  cursor: crosshair;
+}
+
+.sky {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 55%;
+  transform-origin: 50% 37%;
+}
+
+.title-wrap,
+.hero-copy-wrap,
+.sky-wrap .sky,
+.ronin-cam {
+  will-change: transform;
+}
+
+.title-wrap {
+  position: absolute;
+  top: 6svh;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+#title {
+  font-size: min(14vw, 24svh);
+  font-weight: 720;
+  line-height: 0.95;
+  white-space: nowrap;
+  color: #eee8da;
+  text-shadow: 0 0 70px rgb(140 160 255 / 0.3), 0 6px 40px rgb(0 0 0 / 0.55);
+  perspective: 700px;
+}
+
+#title div {
+  transform-origin: 50% 100%;
+}
+
+/* the figure stands on the path: moon and gate roofs frame the hat */
+.ronin-wrap {
+  --h: 59svh;
+  position: absolute;
+  height: var(--h);
+  width: calc(var(--h) * 778 / 948);
+  left: calc(50% - var(--h) * 778 / 948 * 0.37); /* hat centred on the moon */
+  bottom: 1svh;
+}
+
+.ronin-cam {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 35% 46%; /* the hands on the hilt */
+}
+
+.ronin-cam::before {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 8%;
+  bottom: -1%;
+  height: 9%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.78), transparent);
+}
+
+.ronin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.mist::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1024px 0 0;
+  background: url("/art/mist.webp") repeat-x;
+  background-size: 1024px 100%;
+  animation: drift 70s linear infinite;
+}
+
+.mist-back {
+  bottom: 13%;
+  height: 36%;
+  opacity: 0.42;
+}
+
+.mist-front {
+  bottom: -15%;
+  height: 34%;
+  opacity: 0.45;
+}
+
+.mist-front::before {
+  animation-duration: 41s;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-1024px);
+  }
+}
+
+/* out-of-focus blades close to the lens */
+.fg {
+  position: absolute;
+  max-width: none;
+  width: auto;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.fg-1 {
+  height: 66svh;
+  left: -1vw;
+  bottom: -17svh;
+  rotate: 8deg;
+}
+
+.fg-2 {
+  height: 40svh;
+  left: 13vw;
+  bottom: -14svh;
+  rotate: -5deg;
+  opacity: 0.85;
+}
+
+.fg-3 {
+  height: 58svh;
+  right: 1vw;
+  bottom: -17svh;
+  rotate: -11deg;
+}
+
+.petals {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.draw-world {
+  touch-action: pan-y;
+}
+
+.hero-copy-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 25rem) 1fr auto;
+  grid-template-areas:
+    "tag . hint"
+    "sub . hint2";
+  align-items: end;
+  column-gap: 2rem;
+  padding: 0 var(--gutter) clamp(1.25rem, 5svh, 3.25rem);
+  text-shadow: 0 2px 14px #000, 0 0 3px #000;
+}
+
+.tagline {
+  grid-area: tag;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  font-weight: 560;
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+}
+
+.sub {
+  grid-area: sub;
+  color: #c3cbe6;
+  font-size: 0.98rem;
+}
+
+.hint {
+  grid-area: hint;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-self: end;
+}
+
+.hint i {
+  width: 46px;
+  height: 1px;
+  background: var(--gilt-hi);
+  animation: hone 2.2s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+
+@keyframes hone {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  51% {
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+.hint-2 {
+  grid-area: hint2;
+  justify-self: end;
+  color: var(--mist);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.shade {
+  background: #02030a;
+  visibility: hidden;
+}
+
+/* ---------- insert shot ---------- */
+.insert {
+  z-index: 2;
+  overflow: hidden;
+  visibility: hidden;
+  background: #030309;
+}
+
+.hands-frame {
+  --w: max(100vw, 200svh);
+  position: absolute;
+  width: var(--w);
+  height: calc(var(--w) / 2);
+  top: calc(50% - var(--w) / 4);
+  left: clamp(calc(100vw - var(--w)), calc(50vw - var(--w) * 0.43), 0px);
+  transform-origin: 43% 53%;
+}
+
+.hands-frame img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.glint {
+  position: absolute;
+  left: 76%;
+  top: 23.5%;
+  width: 13%;
+  aspect-ratio: 1;
+  margin: -6.5% 0 0 -6.5%;
+  fill: #fff;
+  visibility: hidden;
+  filter: drop-shadow(0 0 10px #9fc4ff);
+}
+
+.insert-line {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 17svh;
+  overflow: hidden;
+  padding-bottom: 0.2em;
+  font-style: italic;
+  font-size: clamp(1.8rem, 4.6vw, 4.2rem);
+  line-height: 1.15;
+  text-shadow: 0 2px 20px #000;
+}
+
+.insert-line span {
+  display: inline-block;
+  transform: translateY(115%);
+}
+
+/* ---------- ink world ---------- */
+.ink {
+  background: #d8bd96 url("/art/paper.webp") center / cover;
+}
+
+.ink {
+  z-index: 3;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.ink-frame {
+  --w: max(100vw, 177.78svh);
+  position: absolute;
+  width: var(--w);
+  height: calc(var(--w) * 9 / 16);
+  top: calc(50% - var(--w) * 9 / 32);
+  left: clamp(calc(100vw - var(--w)), calc(50vw - var(--w) * 0.4), 0px);
+  transform-origin: 48% 56%;
+}
+
+.ink-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.cut-wrap {
+  position: absolute;
+  left: 0;
+  top: 72%;
+  width: var(--cut-len, 112%);
+  height: 0;
+  rotate: var(--cut-angle, -15deg);
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cut-line {
+  height: 5px;
+  margin-top: -2.5px;
+  background: linear-gradient(90deg, transparent, #fff 10%, #fff 90%, transparent);
+  box-shadow: 0 0 16px 4px rgb(185 52 44 / 0.85), 0 0 60px 12px rgb(255 255 255 / 0.55);
+  transform-origin: left;
+  visibility: hidden;
+}
+
+.halves {
+  z-index: 5;
+  visibility: hidden;
+}
+
+.half {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.bar {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  height: 8.5svh;
+  background: #000;
+  transform: scaleY(0);
+}
+
+.bar-top {
+  top: 0;
+  transform-origin: top;
+}
+
+.bar-bottom {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+.draw .flash {
+  z-index: 7;
+  background: radial-gradient(circle at 62% 42%, #fff 30%, #dfe8ff);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .title-wrap {
+    top: 9.5svh;
+  }
+
+  /* two tall lines read far bigger than one squeezed line */
+  #title {
+    font-size: min(23vw, 12.5svh);
+    line-height: 0.84;
+    white-space: normal;
+  }
+
+  .ronin-wrap {
+    --h: min(54svh, 112vw);
+    left: calc(50% - var(--h) * 778 / 948 * 0.44);
+    bottom: 11svh;
+  }
+
+  /* lean outward so they never cross the swordsman on a narrow screen */
+  .fg-1 {
+    height: 44svh;
+    left: -9vw;
+    rotate: -7deg;
+  }
+
+  .fg-2 {
+    display: none;
+  }
+
+  .fg-3 {
+    height: 40svh;
+    right: -9vw;
+    rotate: 8deg;
+  }
+
+  .hero-copy {
+    grid-template-columns: 1fr;
+    grid-template-areas: "tag" "sub" "hint";
+    justify-items: center;
+    text-align: center;
+    padding-bottom: 1.1rem;
+  }
+
+  .hero-copy-wrap {
+    background: linear-gradient(transparent, rgb(8 9 18 / 0.92) 45%);
+    padding-top: 4rem;
+  }
+
+  .sub {
+    font-size: 0.9rem;
+    max-width: 22rem;
+  }
+
+  .hint {
+    justify-self: center;
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .hint-2 {
+    display: none;
+  }
+}
+
+/* upright screens: show the whole swordsman rather than cropping the painting */
+@media (max-aspect-ratio: 4/5) {
+  .ink-frame {
+    --w: 205vw;
+    left: calc(50vw - var(--w) * 0.37);
+    -webkit-mask: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+    mask: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  }
+}

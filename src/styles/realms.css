@@ -1,0 +1,372 @@
+/* ================= Act II: the Moon-Splitter ================= */
+.blade .stage {
+  background: radial-gradient(130% 100% at 68% 26%, #252e63 0%, #131739 34%, #090b1c 72%);
+}
+
+.moon {
+  position: absolute;
+  right: 11vw;
+  top: 9svh;
+  width: min(60svh, 46vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("/art/moon.webp") center / 100%;
+  will-change: transform;
+}
+
+/* the halo is a static gradient, painted once */
+.moon::before {
+  content: "";
+  position: absolute;
+  inset: -42%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(170 190 255 / 0.42) 53%, rgb(120 140 235 / 0.2) 64%, rgb(90 110 220 / 0.07) 82%, transparent);
+}
+
+/* still water: the moon broken into strips */
+.water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, rgb(190 205 255 / 0.055) 9px 10px),
+    linear-gradient(180deg, rgb(9 11 28 / 0), #070818 78%);
+  border-top: 1px solid rgb(190 205 255 / 0.14);
+}
+
+.kanji {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-family: "Noto Serif CJK JP", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-weight: 700;
+  font-size: min(44svh, 40vw);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(205 216 255 / 0.2);
+}
+
+.sword {
+  position: absolute;
+  left: 5vw;
+  top: 50%;
+  width: 90vw;
+  aspect-ratio: 1398 / 144;
+  margin-top: calc(90vw * 144 / 1398 / -2);
+}
+
+.sword {
+  will-change: transform;
+}
+
+.katana,
+.katana-shadow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.katana-shadow {
+  translate: 0 11px;
+}
+
+/* hangs from the knot on the grip; the script keeps it plumb as the sword turns */
+.tassel {
+  position: absolute;
+  left: 81.62%;
+  top: 69.44%;
+  width: 5.79%;
+  max-width: none;
+  transform-origin: 41% 0;
+}
+
+/* light that only exists on the steel */
+.sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: url("/art/katana-shine.webp") center / 100% 100% no-repeat;
+  mask: url("/art/katana-shine.webp") center / 100% 100% no-repeat;
+}
+
+.sweep i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 22%;
+  background: linear-gradient(104deg, transparent 22%, rgb(190 214 255 / 0.55) 40%, #fff 50%, rgb(190 214 255 / 0.55) 60%, transparent 78%);
+  transform: translateX(-110%);
+}
+
+.blade-copy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.blade-copy > * {
+  pointer-events: auto;
+}
+
+.blade-title {
+  position: absolute;
+  left: var(--gutter);
+  top: 14svh;
+}
+
+.blade-title h2 {
+  font-size: clamp(3.6rem, 9.4vw, 10rem);
+}
+
+.blade-title .epithet,
+.storm-copy .epithet {
+  font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  color: var(--gilt-hi);
+}
+
+.blade-lore {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 10svh;
+  max-width: min(32rem, 46vw);
+  font-size: clamp(1.02rem, 1.4vw, 1.25rem);
+}
+
+.blade-lore p + p {
+  margin-top: 0.45rem;
+}
+
+.blade-facts {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(10svh + 4.4rem);
+  text-align: right;
+}
+
+.blade-facts > div {
+  justify-content: flex-end;
+}
+
+.blade .claim {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 10svh;
+}
+
+/* ================= Act III: the storm ================= */
+.motion .storm .stage {
+  pointer-events: none;
+}
+
+.storm-world,
+.storm-bg,
+.storm-shade,
+.storm-flash {
+  position: absolute;
+  inset: 0;
+}
+
+.storm-world {
+  overflow: hidden;
+  pointer-events: auto;
+  background: #15132a;
+}
+
+.storm-bg {
+  transform-origin: 50% 42%;
+}
+
+/* rasterise the large storm layers once; scrolling then only composites them */
+.motion .storm-bg,
+.motion .spear,
+.motion .storm-copy h2 {
+  will-change: transform;
+}
+
+.storm-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.storm-shade {
+  background: linear-gradient(180deg, rgb(10 9 26 / 0) 55%, rgb(10 9 26 / 0.82));
+}
+
+.rain,
+.bolts,
+.rift-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.spear-float {
+  position: absolute;
+  right: 19vw;
+  top: 3svh;
+  height: 93svh;
+  aspect-ratio: 236 / 1100;
+  animation: hover-spear 5.5s ease-in-out infinite;
+}
+
+@keyframes hover-spear {
+  50% {
+    translate: 0 -1.4svh;
+  }
+}
+
+.spear {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.storm-copy {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 11svh;
+  max-width: 38rem;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.85);
+}
+
+.storm-copy h2 {
+  font-size: clamp(3.6rem, 10vw, 10.5rem);
+}
+
+.storm-copy .lore {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  margin: 0.8rem 0 1.6rem;
+}
+
+.storm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  text-shadow: none;
+}
+
+.call {
+  --charge: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #e9e6ff;
+  background: #a497ff;
+  min-width: 17rem;
+}
+
+.call::before {
+  background:
+    linear-gradient(90deg, rgb(150 135 255 / 0.75), rgb(224 218 255 / 0.9)) left / calc(var(--charge) * 100%) 100% no-repeat,
+    rgb(17 14 40 / 0.94);
+}
+
+.call::after {
+  display: none;
+}
+
+.call:hover:not(:disabled),
+.call:focus-visible {
+  color: #fff;
+}
+
+.bolts {
+  z-index: 2;
+}
+
+.rift-edges {
+  z-index: 3;
+  overflow: visible;
+  fill: none;
+  stroke: #f1eeff;
+  stroke-width: 2.5;
+  stroke-linejoin: bevel;
+  opacity: 0;
+}
+
+.rift-edges .glow {
+  stroke: rgb(143 123 255 / 0.42);
+  stroke-width: 16;
+}
+
+.storm-flash {
+  z-index: 4;
+  background: #cfc8ff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.motion .storm .stage.broken .storm-flash {
+  visibility: hidden;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .moon {
+    right: -6vw;
+    top: 10svh;
+    width: 74vw;
+  }
+
+  .sword {
+    left: -14vw;
+    width: 128vw;
+    margin-top: calc(128vw * 144 / 1398 / -2);
+    rotate: none;
+  }
+
+  .blade-title {
+    top: 10svh;
+  }
+
+  .blade-lore {
+    max-width: none;
+    right: var(--gutter);
+    bottom: calc(5.5rem + 2svh);
+    font-size: 0.98rem;
+    text-shadow: 0 1px 10px #000, 0 0 4px #000;
+  }
+
+  .blade-facts {
+    display: none;
+  }
+
+  .blade .claim {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 2svh;
+  }
+
+  .spear-float {
+    right: 5vw;
+    top: 8svh;
+    height: 66svh;
+  }
+
+  .storm-copy {
+    right: var(--gutter);
+    bottom: 3svh;
+  }
+
+  .storm-actions {
+    flex-direction: column;
+  }
+
+  .storm-copy .lore {
+    max-width: 17rem;
+    margin-bottom: 1rem;
+  }
+}

@@ -1,0 +1,319 @@
+.hud {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 3vw, 2.25rem);
+  pointer-events: none;
+  transition: color 0.3s;
+}
+
+.hud > * {
+  pointer-events: auto;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 650;
+  font-size: 1.35rem;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.7);
+}
+
+.mark svg {
+  width: 30px;
+  height: 30px;
+  fill: var(--gilt);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 1.2vw, 1rem);
+}
+
+.tool {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.6rem;
+  font-family: var(--text);
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.7);
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.tool:hover {
+  border-bottom-color: currentColor;
+}
+
+.tool[aria-pressed="true"] {
+  color: var(--gilt-hi);
+}
+
+.tool-satchel b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  margin-left: 0.3rem;
+  border: 1px solid var(--gilt);
+  font-weight: 600;
+  rotate: 45deg;
+  scale: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- chapter rail ---------- */
+.rail {
+  position: fixed;
+  z-index: 60;
+  right: clamp(0.4rem, 1.4vw, 1.2rem);
+  top: 50%;
+  translate: 0 -50%;
+  height: min(46svh, 22rem);
+  display: flex;
+}
+
+.rail ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.rail-line {
+  position: absolute;
+  right: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: rgb(219 230 251 / 0.22);
+}
+
+.rail-fill {
+  position: absolute;
+  inset: 0 -0.5px;
+  background: var(--gilt-hi);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.rail button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 24px;
+  position: relative;
+}
+
+.rail button::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin: 0 7px;
+  rotate: 45deg;
+  background: var(--abyss);
+  border: 1px solid var(--moon);
+  transition: scale 0.25s, background 0.25s, border-color 0.25s;
+}
+
+.rail button span {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 6px 0;
+  text-shadow: 0 1px 8px #000;
+  transition: opacity 0.25s, translate 0.25s;
+  pointer-events: none;
+}
+
+.rail button:hover span,
+.rail button:focus-visible span {
+  opacity: 1;
+  translate: 0;
+}
+
+.rail button[aria-current]::after {
+  background: var(--gilt-hi);
+  border-color: var(--gilt-hi);
+  scale: 1.35;
+}
+
+/* on vellum the chrome turns to ink */
+.on-paper .hud,
+.on-paper .rail {
+  color: var(--sumi);
+}
+
+.on-paper .hud .mark,
+.on-paper .hud .tool,
+.on-paper .rail button span {
+  text-shadow: none;
+}
+
+.on-paper .mark svg {
+  fill: var(--sumi);
+}
+
+.on-paper .tool[aria-pressed="true"] {
+  color: var(--cord);
+}
+
+.on-paper .rail-line {
+  background: rgb(25 19 14 / 0.25);
+}
+
+.on-paper .rail-fill {
+  background: var(--cord);
+}
+
+.on-paper .rail button::after {
+  background: var(--washi);
+  border-color: var(--sumi);
+}
+
+.on-paper .rail button[aria-current]::after {
+  background: var(--cord);
+  border-color: var(--cord);
+}
+
+/* the gate owns the screen while it is shut */
+.gated .hud,
+.gated .rail {
+  visibility: hidden;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .mark span,
+  .rail ol {
+    display: none;
+  }
+
+  /* on small screens the rail is only a progress edge */
+  .rail {
+    top: 0;
+    right: 0;
+    translate: none;
+    height: 100svh;
+    width: 3px;
+    pointer-events: none;
+  }
+
+  .rail-line {
+    inset: 0;
+    width: 3px;
+    background: transparent;
+  }
+}
+
+/* ---------- satchel drawer ---------- */
+.satchel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(27rem, 94vw);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  border: 0;
+  border-left: 1px solid var(--gilt);
+  background: linear-gradient(180deg, #151935, #0b0d1c);
+  color: var(--moon);
+  translate: 100% 0;
+  transition: translate 0.45s cubic-bezier(0.7, 0, 0.2, 1), overlay 0.45s allow-discrete, display 0.45s allow-discrete;
+}
+
+.satchel[open] {
+  translate: 0 0;
+}
+
+@starting-style {
+  .satchel[open] {
+    translate: 100% 0;
+  }
+}
+
+.satchel::backdrop {
+  background: rgb(4 5 12 / 0.66);
+}
+
+.satchel-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  gap: 1.25rem;
+}
+
+.satchel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.satchel h2 {
+  font-size: 2.2rem;
+}
+
+.satchel ul {
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.satchel li {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgb(219 230 251 / 0.14);
+}
+
+.satchel li b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.satchel li i {
+  color: var(--mist);
+  font-size: 0.85rem;
+}
+
+.satchel li button {
+  font-size: 0.85rem;
+  color: var(--mist);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 2.5rem;
+}
+
+.satchel [data-satchel-foot] {
+  margin-top: auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.satchel-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--gilt);
+  padding-top: 0.75rem;
+}
+
+.satchel [data-satchel-empty] {
+  color: var(--mist);
+}

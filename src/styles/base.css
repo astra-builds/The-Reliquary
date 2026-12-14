@@ -1,0 +1,322 @@
+:root {
+  /* colours are pulled from the art: indigo cloak, plum horizon, moon, gilt fittings, crimson cord, washi, sumi */
+  --abyss: #0a0c18;
+  --night: #11142a;
+  --indigo: #1c2450;
+  --moon: #dbe6fb;
+  --mist: #97a3c9;
+  --gilt: #c9a35b;
+  --gilt-hi: #f2d795;
+  --cord: #b9342c;
+  --washi: #e3cea9;
+  --washi-deep: #cfb489;
+  --sumi: #19130e;
+
+  --display: "Grenze Gotisch Variable", "Grenze Gotisch", Georgia, serif;
+  --text: "Spectral", Georgia, serif;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+
+  /* scroll length of each realm (--l) and of the window it shares with the previous one (--t) */
+  --l1: 640svh;
+  --l2: 560svh;
+  --t1: 140svh;
+  --l3: 540svh;
+  --t2: 100svh;
+  --l4: 500svh;
+  --t3: 140svh;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  :root {
+    --l1: 520svh;
+    --l2: 480svh;
+    --t1: 120svh;
+    --l3: 450svh;
+    --t2: 85svh;
+    --l4: 440svh;
+    --t3: 115svh;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--abyss);
+  -webkit-text-size-adjust: 100%;
+}
+
+html.gated,
+html.gated body {
+  overflow: hidden;
+}
+
+body {
+  color: var(--moon);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-weight: 300;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* author display rules must never resurrect hidden elements */
+[hidden] {
+  display: none !important;
+}
+
+picture {
+  display: contents;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gilt-hi);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 650;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+dl div {
+  display: flex;
+  gap: 0.75rem;
+}
+
+dt {
+  color: var(--mist);
+  font-style: italic;
+}
+
+.clip {
+  overflow: hidden;
+  /* keep descenders inside the mask */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.clip > * {
+  display: block;
+}
+
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 50%;
+  translate: -50% -200%;
+  padding: 0.6rem 1.1rem;
+  background: var(--washi);
+  color: var(--sumi);
+  text-decoration: none;
+}
+
+.skip:focus-visible {
+  translate: -50% 0;
+}
+
+/* ---------- blade-cut button: notched gilt edge, fills like struck metal ---------- */
+.btn {
+  --notch: 12px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0.55rem 1.7rem 0.7rem;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gilt-hi);
+  background: var(--gilt);
+  clip-path: polygon(var(--notch) 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%, 0 var(--notch));
+  transition: color 0.25s;
+}
+
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: rgb(12 14 30 / 0.92);
+  clip-path: inherit;
+}
+
+.btn::after {
+  background: linear-gradient(100deg, #b98f45, #f7e2a8 45%, #b98f45);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.btn:hover:not(:disabled),
+.btn:focus-visible {
+  color: var(--sumi);
+}
+
+.btn:hover:not(:disabled)::after,
+.btn:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.btn:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 6px var(--gilt-hi));
+}
+
+.btn.held {
+  color: var(--moon);
+  background: var(--mist);
+}
+
+.btn-ink {
+  color: var(--sumi);
+  background: var(--sumi);
+}
+
+.btn-ink::before {
+  background: var(--washi);
+}
+
+.btn-ink::after {
+  background: var(--sumi);
+}
+
+.btn-ink:hover:not(:disabled),
+.btn-ink:focus-visible {
+  color: var(--washi);
+}
+
+/* ---------- global layers ---------- */
+canvas.fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  display: none;
+  pointer-events: none;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  pointer-events: none;
+  background: url("/art/grain.png");
+  opacity: 0.055;
+}
+
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--abyss);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mote {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border-radius: 50%;
+  background: #fff3cf;
+  box-shadow: 0 0 10px 3px var(--gilt);
+  pointer-events: none;
+}
+
+/* ---------- realms ----------
+   Each realm is a tall section with a sticky stage. Neighbours overlap by one
+   stage plus a transition window, so a transition is one stage acting on another. */
+.realm {
+  position: relative;
+}
+
+.stage {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.motion .realm .stage {
+  position: sticky;
+  top: 0;
+  min-height: 0;
+}
+
+/* overlapping section boxes must never swallow clicks meant for the realm beneath */
+.motion .realm {
+  pointer-events: none;
+}
+
+.motion .realm .stage {
+  pointer-events: auto;
+}
+
+.motion #draw {
+  height: var(--l1);
+  z-index: 5;
+}
+
+.motion #blade {
+  height: var(--l2);
+  margin-top: calc(-100svh - var(--t1));
+  z-index: 1;
+}
+
+.motion #storm {
+  height: var(--l3);
+  margin-top: calc(-100svh - var(--t2));
+  z-index: 4;
+}
+
+.motion #vault {
+  height: var(--l4);
+  margin-top: calc(-100svh - var(--t3));
+  z-index: 2;
+}
+
+.motion #covenant {
+  margin-top: -100svh;
+  z-index: 6;
+}

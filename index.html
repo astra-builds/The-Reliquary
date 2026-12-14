@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Reliquary</title>
+  <meta name="description" content="A sealed armory of legendary weapons, relics and enchantments." />
+  <meta name="theme-color" content="#0a0c18" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="/art/field.webp" media="(min-width: 901px)" />
+  <link rel="preload" as="image" href="/art/field-sm.webp" media="(max-width: 900px)" />
+  <link rel="preload" as="image" href="/art/ronin.webp" />
+  <script>
+    // Decide motion and gate before first paint.
+    (function () {
+      var d = document.documentElement, saved = null;
+      try { saved = localStorage.getItem("reliquary:still"); } catch (e) {}
+      var still = saved ? saved === "1" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+      d.classList.add(still ? "still" : "motion");
+      if (!still && !location.hash) d.classList.add("gated");
+      // never leave anyone behind a door that failed to load
+      setTimeout(function () { if (!window.__reliquary) d.className = "still"; }, 7000);
+    })();
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="emblem" viewBox="0 0 64 64">
+      <path d="M12.4 24A22 22 0 1 0 51.6 24A20 20 0 1 1 12.4 24Z" />
+      <circle cx="32" cy="8.5" r="3" />
+      <path d="M30.7 11h2.6v6h-2.6zM25 17h14v2.8H25zM29.6 20h4.8L32 45z" />
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#vault" data-jump="vault">Skip the story, open the vault</a>
+
+  <header class="hud">
+    <a class="mark" href="#draw" data-jump="draw">
+      <svg aria-hidden="true"><use href="#emblem" /></svg>
+      <span>The Reliquary</span>
+    </a>
+    <div class="tools">
+      <button type="button" class="tool" data-sound aria-pressed="false"><span>Sound off</span></button>
+      <button type="button" class="tool" data-still aria-pressed="false"><span>Still mode</span></button>
+      <button type="button" class="tool tool-satchel" data-satchel-open aria-haspopup="dialog">Satchel <b data-count>0</b></button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Chapters">
+    <span class="rail-line" aria-hidden="true"><i class="rail-fill"></i></span>
+    <ol>
+      <li><button type="button" data-jump="draw"><span>The draw</span></button></li>
+      <li><button type="button" data-jump="blade"><span>Moon-Splitter</span></button></li>
+      <li><button type="button" data-jump="storm"><span>The storm</span></button></li>
+      <li><button type="button" data-jump="vault"><span>The vault</span></button></li>
+      <li><button type="button" data-jump="covenant"><span>The covenant</span></button></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- I. The draw -->
+    <section class="realm draw" id="draw" aria-labelledby="title">
+      <div class="stage">
+        <div class="draw-world">
+          <div class="sky-wrap">
+            <picture>
+              <source media="(max-width: 900px)" srcset="/art/field-sm.webp" />
+              <img class="sky" src="/art/field.webp" alt="" width="1920" height="1080" />
+            </picture>
+            <i class="halo" aria-hidden="true"></i>
+          </div>
+          <div class="title-wrap"><h1 id="title">The Reliquary</h1></div>
+          <div class="mist mist-back" aria-hidden="true"></div>
+          <div class="ronin-wrap">
+            <div class="ronin-cam">
+              <img class="ronin" src="/art/ronin.webp" width="778" height="948"
+                   alt="A long-haired swordsman in a bamboo hat and torn black robes drops into a low stance, hands over the hilt." />
+            </div>
+          </div>
+          <div class="mist mist-front" aria-hidden="true"></div>
+          <img class="fg fg-l fg-1" src="/art/fg-sword.webp" alt="" />
+          <img class="fg fg-l fg-2" src="/art/fg-sword.webp" alt="" />
+          <img class="fg fg-r fg-3" src="/art/fg-sword.webp" alt="" />
+          <canvas class="petals" aria-hidden="true"></canvas>
+          <div class="hero-copy-wrap">
+            <div class="hero-copy">
+              <p class="tagline">Arms that outlived their wielders.</p>
+              <p class="sub">A sealed armory of legendary weapons, relics and enchantments. Find one. Claim it. Answer for it.</p>
+              <p class="hint"><i aria-hidden="true"></i>Scroll to draw the blade</p>
+              <p class="hint-2">Swipe quickly across the petals</p>
+            </div>
+          </div>
+          <div class="shade" aria-hidden="true"></div>
+        </div>
+
+        <div class="insert">
+          <div class="hands-frame">
+            <picture>
+              <source media="(max-width: 900px)" srcset="/art/hands-sm.webp" />
+              <img src="/art/hands.webp" alt="Gauntleted hands ease a katana from its scabbard." width="1800" height="900" />
+            </picture>
+            <svg class="glint" viewBox="-50 -50 100 100" aria-hidden="true">
+              <path d="M0-50C1.5-7 7-1.5 50 0 7 1.5 1.5 7 0 50-1.5 7-7 1.5-50 0-7-1.5-1.5-7 0-50Z" />
+            </svg>
+          </div>
+          <p class="insert-line l1"><span>Thumb to the guard.</span></p>
+          <p class="insert-line l2"><span>One breath.</span></p>
+        </div>
+
+        <div class="ink">
+          <div class="ink-frame">
+            <img class="ink-figure" src="/art/ink-figure.webp" alt="The draw, painted in ink: a swordsman mid-cut beneath one sweeping brush stroke." width="1280" height="720" />
+            <img class="ink-stroke" src="/art/ink-stroke.webp" alt="" width="1280" height="720" />
+          </div>
+        </div>
+        <div class="cut-wrap" aria-hidden="true"><div class="cut-line"></div></div>
+        <div class="halves" aria-hidden="true">
+          <canvas class="half half-a"></canvas>
+          <canvas class="half half-b"></canvas>
+        </div>
+        <div class="bar bar-top" aria-hidden="true"></div>
+        <div class="bar bar-bottom" aria-hidden="true"></div>
+        <div class="flash" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- II. The Moon-Splitter -->
+    <section class="realm blade" id="blade" aria-labelledby="blade-name">
+      <div class="stage">
+        <div class="moon" aria-hidden="true"></div>
+        <div class="water" aria-hidden="true"></div>
+        <p class="kanji" lang="ja" aria-hidden="true">月断</p>
+        <div class="sword">
+          <img class="katana-shadow" src="/art/katana-shadow.webp" alt="" />
+          <img class="katana" src="/art/katana-blade.webp" width="1398" height="144"
+               alt="Tsukidachi: a long curved katana with a misty temper line, a black-wrapped grip and a crimson tassel." />
+          <img class="tassel" src="/art/tassel.webp" width="81" height="200" alt="" />
+          <div class="sweep" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="blade-copy">
+          <div class="blade-title">
+            <div class="clip"><h2 id="blade-name">Tsukidachi</h2></div>
+            <p class="epithet">the Moon-Splitter</p>
+          </div>
+          <div class="blade-lore">
+            <p class="clip"><span>Forged from a fallen star in the ninth winter.</span></p>
+            <p class="clip"><span>It has never been drawn without cutting something.</span></p>
+            <p class="clip"><span>A moment ago, it cut this page.</span></p>
+          </div>
+          <dl class="blade-facts">
+            <div><dt>Forged</dt><dd>Eastern isles</dd></div>
+            <div><dt>Sleeps</dt><dd>Until moonrise</dd></div>
+          </dl>
+          <button type="button" class="btn claim" data-claim="katana">Claim for 4,200 marks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- III. The storm -->
+    <section class="realm storm" id="storm" aria-labelledby="storm-name">
+      <div class="stage">
+        <div class="storm-world">
+          <div class="storm-bg">
+            <picture>
+              <source media="(max-width: 900px)" srcset="/art/storm-sm.webp" />
+              <img src="/art/storm.webp" alt="" width="1920" height="1080" loading="lazy" />
+            </picture>
+          </div>
+          <div class="storm-shade" aria-hidden="true"></div>
+          <canvas class="rain" aria-hidden="true"></canvas>
+          <div class="spear-float">
+            <img class="spear" src="/art/spear.webp" width="236" height="1100"
+                 alt="Vaelthorn: a tall rune-etched spear wreathed in blue lightning." />
+          </div>
+          <div class="storm-copy">
+            <div class="clip"><h2 id="storm-name">Vaelthorn</h2></div>
+            <p class="epithet">the Storm-Caller</p>
+            <p class="lore">Throw it and it comes back with weather.</p>
+            <div class="storm-actions">
+              <button type="button" class="btn call" data-call><span class="call-label">Hold to call the storm</span></button>
+              <button type="button" class="btn claim" data-claim="spear">Claim for 6,800 marks</button>
+            </div>
+          </div>
+        </div>
+        <canvas class="bolts" aria-hidden="true"></canvas>
+        <svg class="rift-edges" aria-hidden="true">
+          <polyline class="glow" /><polyline class="glow" /><polyline /><polyline />
+        </svg>
+        <div class="storm-flash" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- IV. The vault -->
+    <section class="realm vault" id="vault" aria-labelledby="vault-title">
+      <div class="stage">
+        <div class="hall">
+          <picture>
+            <source media="(max-width: 900px)" srcset="/art/vault-sm.webp" />
+            <img src="/art/vault.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="vault-head">
+          <h2 id="vault-title">The vault</h2>
+          <p>Choose what answers to you.</p>
+        </div>
+        <div class="plinth">
+          <div class="aura" aria-hidden="true"></div>
+          <div class="relic-float">
+            <img class="relic-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" />
+          </div>
+        </div>
+
+        <article class="relic-card" id="relic-panel" role="tabpanel" aria-live="polite">
+          <h3 data-name>Tsukidachi</h3>
+          <p class="epithet" data-epithet>the Moon-Splitter</p>
+          <p class="lore" data-lore></p>
+          <dl data-facts></dl>
+        </article>
+
+        <div class="vault-side">
+          <fieldset class="enchants">
+            <legend>Enchantment</legend>
+            <label style="--c:#dbe6fb"><input type="radio" name="enchant" value="bare" checked /><span>Bare</span><em>free</em></label>
+            <label style="--c:#ff8a3c"><input type="radio" name="enchant" value="ember" /><span>Ember</span><em>+900</em></label>
+            <label style="--c:#8fe3ff"><input type="radio" name="enchant" value="rime" /><span>Rime</span><em>+800</em></label>
+            <label style="--c:#a98cff"><input type="radio" name="enchant" value="tempest" /><span>Tempest</span><em>+1,200</em></label>
+            <label style="--c:#7dffa8"><input type="radio" name="enchant" value="hollow" /><span>Hollow</span><em>+1,500</em></label>
+          </fieldset>
+          <p class="effect" data-effect aria-live="polite">As it was made.</p>
+          <button type="button" class="btn" data-claim-vault>Claim for 4,200 marks</button>
+        </div>
+
+        <div class="rack" role="tablist" aria-label="Relics">
+          <button type="button" role="tab" aria-selected="true" aria-controls="relic-panel" aria-label="Tsukidachi, katana"><img src="/art/thumb-katana.webp" alt="" width="160" height="160" /></button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="relic-panel" tabindex="-1" aria-label="Vaelthorn, spear"><img src="/art/thumb-spear.webp" alt="" width="160" height="160" /></button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="relic-panel" tabindex="-1" aria-label="The Hollow Crown, helm"><img src="/art/thumb-helm.webp" alt="" width="160" height="160" /></button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="relic-panel" tabindex="-1" aria-label="Winterlark, bow"><img src="/art/thumb-bow.webp" alt="" width="160" height="160" /></button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="relic-panel" tabindex="-1" aria-label="The Last Gate, shield"><img src="/art/thumb-shield.webp" alt="" width="160" height="160" /></button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="relic-panel" tabindex="-1" aria-label="The Unwritten, grimoire"><img src="/art/thumb-grimoire.webp" alt="" width="160" height="160" /></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- V. The covenant -->
+    <section class="covenant" id="covenant" aria-labelledby="covenant-title">
+      <div class="ledger-sheet">
+        <h2 id="covenant-title">The covenant</h2>
+        <p class="lede">What you claimed is written here. None of it is yours until you seal it.</p>
+        <ol class="ledger" data-ledger></ol>
+        <div class="ledger-empty" data-empty>
+          <p>Your satchel is empty. The vault is still open.</p>
+          <button type="button" class="btn btn-ink" data-jump="vault">Return to the vault</button>
+        </div>
+        <p class="ledger-total" data-ledger-total hidden><span>Owed to the Reliquary</span><b data-total></b></p>
+        <div class="seal-area">
+          <button type="button" class="seal-btn" data-seal disabled><span>Hold to seal</span></button>
+          <div class="hanko" aria-hidden="true">
+            <svg><use href="#emblem" /></svg>
+          </div>
+          <div class="splats" aria-hidden="true">
+            <i class="splat"></i><i class="splat"></i><i class="splat"></i><i class="splat"></i><i class="splat"></i><i class="splat"></i><i class="splat"></i>
+          </div>
+          <p class="sealed" data-sealed role="status"></p>
+        </div>
+      </div>
+      <div class="ink-field">
+        <picture>
+          <source media="(max-width: 900px)" srcset="/art/ink-field-sm.webp" />
+          <img src="/art/ink-field.webp" alt="The sword field and its moonlit gate, painted in ink." width="1800" height="900" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <footer>
+        <p>The Reliquary is a fictional armory. No payment is taken and nothing ships.</p>
+        <button type="button" class="btn btn-ink" data-close-gate>Close the gate</button>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="satchel" data-satchel aria-labelledby="satchel-title">
+    <div class="satchel-inner">
+      <header>
+        <h2 id="satchel-title">Your satchel</h2>
+        <button type="button" class="tool" data-close>Close</button>
+      </header>
+      <ul data-satchel-list></ul>
+      <p data-satchel-empty>Nothing claimed yet. Relics you claim are kept here.</p>
+      <div data-satchel-foot hidden>
+        <p class="satchel-total"><span>Total</span><b data-satchel-total></b></p>
+        <button type="button" class="btn" data-jump="covenant">Seal the covenant</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="gate" data-gate role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-shake">
+      <div class="leaf" aria-hidden="true">
+        <div class="door">
+          <img class="ring ring-rim" src="/art/door-rim.webp" alt="" />
+          <img class="ring ring-3" src="/art/door-r3.webp" alt="" />
+          <img class="ring ring-2" src="/art/door-r2.webp" alt="" />
+          <img class="ring ring-1" src="/art/door-r1.webp" alt="" />
+          <img class="ring" src="/art/door-core.webp" alt="" />
+          <i class="pulse" data-ring="1"></i><i class="pulse" data-ring="2"></i><i class="pulse" data-ring="3"></i>
+          <i class="door-light"></i>
+        </div>
+      </div>
+      <div class="leaf" aria-hidden="true">
+        <div class="door">
+          <img class="ring ring-rim" src="/art/door-rim.webp" alt="" />
+          <img class="ring ring-3" src="/art/door-r3.webp" alt="" />
+          <img class="ring ring-2" src="/art/door-r2.webp" alt="" />
+          <img class="ring ring-1" src="/art/door-r1.webp" alt="" />
+          <img class="ring" src="/art/door-core.webp" alt="" />
+          <i class="pulse" data-ring="1"></i><i class="pulse" data-ring="2"></i><i class="pulse" data-ring="3"></i>
+          <i class="door-light"></i>
+        </div>
+      </div>
+    </div>
+    <div class="seam" aria-hidden="true"></div>
+    <button type="button" class="seal" data-charge aria-label="Break the seal and enter">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="seal-track" cx="50" cy="50" r="47" />
+        <circle class="seal-progress" cx="50" cy="50" r="47" pathLength="1" />
+      </svg>
+    </button>
+    <div class="gate-copy">
+      <p id="gate-title">The Reliquary is sealed.</p>
+      <p>Press the seal, or scroll to turn the rings.</p>
+      <button type="button" class="tool" data-gate-skip>Enter without ceremony</button>
+    </div>
+  </div>
+
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

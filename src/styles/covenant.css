@@ -1,0 +1,271 @@
+/* ================= Act V: the covenant ================= */
+.covenant {
+  position: relative;
+  min-height: 100svh;
+  background: var(--washi);
+  color: var(--sumi);
+  font-weight: 400;
+}
+
+.covenant :focus-visible {
+  outline-color: var(--cord);
+}
+
+.ledger-sheet {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 13svh var(--gutter) 2rem;
+  text-align: center;
+}
+
+.covenant h2 {
+  font-size: clamp(3.6rem, 10vw, 8.5rem);
+  font-weight: 750;
+}
+
+.lede {
+  margin: 0.8rem auto 2rem;
+  max-width: 34rem;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.ledger {
+  list-style: none;
+  text-align: left;
+}
+
+.ledger li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgb(25 19 14 / 0.3);
+}
+
+.ledger li img {
+  filter: drop-shadow(0 3px 4px rgb(25 19 14 / 0.4));
+}
+
+.ledger-name b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.ledger-name i {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.ledger-price {
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-remove {
+  min-height: 2.75rem;
+  font-size: 0.85rem;
+  color: #7d231e;
+  text-decoration: line-through;
+  text-underline-offset: 3px;
+}
+
+.ledger-empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+}
+
+.ledger-empty[hidden],
+.ledger-total[hidden] {
+  display: none;
+}
+
+.ledger-total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1rem;
+  font-size: 1.15rem;
+}
+
+.ledger-total b {
+  font-family: var(--display);
+  font-size: 1.9rem;
+}
+
+/* ---------- the seal ---------- */
+.seal-area {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-top: 2.5rem;
+  min-height: 14rem;
+}
+
+.seal-btn {
+  --charge: 0;
+  position: relative;
+  width: 9.5rem;
+  height: 9.5rem;
+  border-radius: 50%;
+  color: var(--washi);
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.1;
+  background: radial-gradient(circle at 36% 30%, #d0503f, #a42a22 55%, #6f1712);
+  box-shadow: 0 10px 22px rgb(60 20 10 / 0.35), inset 0 0 0 6px rgb(255 220 190 / 0.12);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  scale: calc(1 - var(--charge) * 0.09);
+}
+
+.seal-btn span {
+  display: block;
+  max-width: 6rem;
+  margin: 0 auto;
+}
+
+.seal-btn::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: conic-gradient(var(--sumi) calc(var(--charge) * 360deg), rgb(25 19 14 / 0.14) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+
+.seal-btn:disabled {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+/* the struck mark */
+.hanko {
+  position: absolute;
+  top: -0.25rem;
+  left: 50%;
+  width: 10rem;
+  height: 10rem;
+  margin-left: -5rem;
+  display: grid;
+  place-items: center;
+  background: #b02a20;
+  clip-path: polygon(3% 5%, 30% 1%, 62% 4%, 96% 2%, 99% 33%, 96% 64%, 98% 95%, 66% 99%, 35% 96%, 4% 98%, 1% 68%, 4% 40%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hanko svg {
+  width: 78%;
+  height: 78%;
+  fill: var(--washi);
+  outline: 3px solid var(--washi);
+  outline-offset: 6px;
+}
+
+.splats {
+  position: absolute;
+  top: 4.75rem;
+  left: 50%;
+  pointer-events: none;
+}
+
+.splat {
+  position: absolute;
+  border-radius: 46% 54% 60% 40%;
+  background: #a2261d;
+  scale: 1;
+  transform: scale(0);
+}
+
+.splat:nth-child(1) { width: 18px; height: 15px; translate: -118px -40px; }
+.splat:nth-child(2) { width: 7px; height: 8px; translate: -142px -8px; }
+.splat:nth-child(3) { width: 11px; height: 10px; translate: 108px 52px; }
+.splat:nth-child(4) { width: 6px; height: 6px; translate: 134px 20px; }
+.splat:nth-child(5) { width: 24px; height: 18px; translate: 92px -76px; }
+.splat:nth-child(6) { width: 5px; height: 9px; translate: -90px 74px; }
+.splat:nth-child(7) { width: 9px; height: 7px; translate: 40px 96px; }
+
+.sealed {
+  max-width: 28rem;
+  margin-top: 1.75rem;
+  font-size: 1.1rem;
+}
+
+.ink-field {
+  line-height: 0;
+}
+
+.ink-field img {
+  width: 100%;
+  height: auto;
+  margin-top: -6vw;
+  -webkit-mask: linear-gradient(transparent, #000 32%);
+  mask: linear-gradient(transparent, #000 32%);
+}
+
+.covenant footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem var(--gutter) 2rem;
+  background: var(--sumi);
+  color: var(--washi);
+}
+
+.covenant footer .btn-ink {
+  color: var(--washi);
+  background: var(--washi);
+}
+
+.covenant footer .btn-ink::before {
+  background: var(--sumi);
+}
+
+.covenant footer .btn-ink::after {
+  background: var(--washi);
+}
+
+.covenant footer .btn-ink:hover,
+.covenant footer .btn-ink:focus-visible {
+  color: var(--sumi);
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .ledger li {
+    grid-template-columns: 48px 1fr auto;
+    row-gap: 0;
+  }
+
+  .ledger li img {
+    width: 48px;
+    height: 48px;
+    grid-row: span 2;
+  }
+
+  .ledger-price {
+    grid-column: 2;
+    font-size: 0.9rem;
+  }
+
+  .ledger-remove {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .ink-field img {
+    min-height: 15rem;
+    object-fit: cover;
+    object-position: 50% 100%;
+    margin-top: 0;
+  }
+}
